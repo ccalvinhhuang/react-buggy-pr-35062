@@ -2,6 +2,7 @@
 ## Input
 
 ```javascript
+// @enableInferEventHandlers
 // @validateRefAccessDuringRender
 import {useRef} from 'react';
 
@@ -56,14 +57,14 @@ Error: Cannot access refs during render
 
 React refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).
 
-error.ref-value-in-custom-component-event-handler-wrapper.ts:31:41
-  29 |     <>
-  30 |       <input ref={ref} />
-> 31 |       <CustomForm onSubmit={handleSubmit(onSubmit)}>
+error.ref-value-in-custom-component-event-handler-wrapper.ts:32:41
+  30 |     <>
+  31 |       <input ref={ref} />
+> 32 |       <CustomForm onSubmit={handleSubmit(onSubmit)}>
      |                                          ^^^^^^^^ Passing a ref to a function may read its value during render
-  32 |         <button type="submit">Submit</button>
-  33 |       </CustomForm>
-  34 |     </>
+  33 |         <button type="submit">Submit</button>
+  34 |       </CustomForm>
+  35 |     </>
 ```
           
       
