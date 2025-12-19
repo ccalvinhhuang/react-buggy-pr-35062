@@ -1,3 +1,4 @@
+// @enableInferEventHandlers
 // @validateRefAccessDuringRender
 import {useRef} from 'react';
 

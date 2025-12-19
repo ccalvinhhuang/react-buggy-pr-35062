@@ -2,6 +2,7 @@
 ## Input
 
 ```javascript
+// @enableInferEventHandlers
 // @validateRefAccessDuringRender
 import {useRef} from 'react';
 
@@ -44,7 +45,8 @@ export const FIXTURE_ENTRYPOINT = {
 ## Code
 
 ```javascript
-import { c as _c } from "react/compiler-runtime"; // @validateRefAccessDuringRender
+import { c as _c } from "react/compiler-runtime"; // @enableInferEventHandlers
+// @validateRefAccessDuringRender
 import { useRef } from "react";
 
 // Simulates react-hook-form's handleSubmit or similar event handler wrappers
